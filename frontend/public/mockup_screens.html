@@ -1,0 +1,883 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Online Diary System - New Features Mockup Showcase</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-dark: #090d16;
+      --bg-card: #0f172a;
+      --bg-card-hover: #1e293b;
+      --primary: #0ea5e9;
+      --primary-gradient: linear-gradient(135deg, #0284c7 0%, #2563eb 100%);
+      --accent-green: #10b981;
+      --accent-purple: #a855f7;
+      --accent-orange: #f97316;
+      --accent-yellow: #eab308;
+      --text-main: #f8fafc;
+      --text-muted: #94a3b8;
+      --border-color: rgba(255, 255, 255, 0.08);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Outfit', sans-serif;
+    }
+
+    body {
+      background: var(--bg-dark);
+      color: var(--text-main);
+      min-height: 100vh;
+      padding: 24px;
+      overflow-x: hidden;
+    }
+
+    /* APP HEADER */
+    .app-header {
+      max-width: 1300px;
+      margin: 0 auto 24px auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: rgba(15, 23, 42, 0.8);
+      backdrop-filter: blur(16px);
+      border: 1px solid var(--border-color);
+      padding: 18px 28px;
+      border-radius: 24px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .brand-icon {
+      width: 44px;
+      height: 44px;
+      background: var(--primary-gradient);
+      border-radius: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 22px;
+      box-shadow: 0 0 20px rgba(14, 165, 233, 0.4);
+    }
+
+    .brand-text h1 {
+      font-size: 20px;
+      font-weight: 900;
+      letter-spacing: -0.5px;
+      text-transform: uppercase;
+    }
+
+    .brand-text p {
+      font-size: 11px;
+      color: var(--primary);
+      font-weight: 700;
+      letter-spacing: 2px;
+    }
+
+    .nav-tabs {
+      display: flex;
+      gap: 8px;
+      background: rgba(2, 6, 23, 0.6);
+      padding: 6px;
+      border-radius: 16px;
+      border: 1px solid var(--border-color);
+    }
+
+    .tab-btn {
+      background: transparent;
+      border: none;
+      color: var(--text-muted);
+      padding: 10px 20px;
+      border-radius: 12px;
+      font-size: 12px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .tab-btn:hover {
+      color: #fff;
+    }
+
+    .tab-btn.active {
+      background: var(--primary-gradient);
+      color: #fff;
+      box-shadow: 0 4px 15px rgba(14, 165, 233, 0.3);
+    }
+
+    /* CANVAS HEADER / VISUALIZER */
+    .canvas-section {
+      max-width: 1300px;
+      margin: 0 auto 30px auto;
+      background: rgba(15, 23, 42, 0.9);
+      border: 1px solid var(--border-color);
+      border-radius: 28px;
+      padding: 20px;
+      box-shadow: 0 15px 35px rgba(0,0,0,0.5);
+    }
+
+    .canvas-title {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 14px;
+      padding: 0 8px;
+    }
+
+    .canvas-title h3 {
+      font-size: 14px;
+      font-weight: 900;
+      text-transform: uppercase;
+      letter-spacing: 1.5px;
+      color: var(--primary);
+    }
+
+    canvas {
+      width: 100%;
+      height: 180px;
+      background: #020617;
+      border-radius: 20px;
+      border: 1px solid rgba(255,255,255,0.05);
+      display: block;
+    }
+
+    /* SCREEN CONTAINER */
+    .screen-wrapper {
+      max-width: 1300px;
+      margin: 0 auto;
+      display: none;
+      animation: fadeIn 0.4s ease forwards;
+    }
+
+    .screen-wrapper.active {
+      display: block;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(12px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* MOCKUP CARD STYLING */
+    .mockup-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: 28px;
+      padding: 30px;
+      box-shadow: 0 20px 40px rgba(0,0,0,0.4);
+      margin-bottom: 24px;
+    }
+
+    .card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 24px;
+      padding-bottom: 16px;
+      border-bottom: 1px solid var(--border-color);
+    }
+
+    .card-header h2 {
+      font-size: 22px;
+      font-weight: 900;
+      text-transform: uppercase;
+      letter-spacing: -0.5px;
+    }
+
+    .card-header p {
+      font-size: 13px;
+      color: var(--text-muted);
+      margin-top: 4px;
+    }
+
+    .badge-pak {
+      background: rgba(16, 185, 129, 0.15);
+      color: #34d399;
+      border: 1px solid rgba(16, 185, 129, 0.3);
+      padding: 6px 14px;
+      border-radius: 12px;
+      font-size: 11px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    /* GRID LAYOUTS */
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 24px;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+
+    /* FORM STYLES */
+    .form-group {
+      margin-bottom: 18px;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 11px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      color: var(--text-muted);
+      margin-bottom: 8px;
+    }
+
+    .form-control {
+      width: 100%;
+      background: rgba(2, 6, 23, 0.7);
+      border: 1px solid var(--border-color);
+      padding: 14px 18px;
+      border-radius: 16px;
+      color: #fff;
+      font-size: 13px;
+      font-weight: 600;
+      outline: none;
+      transition: border-color 0.3s;
+    }
+
+    .form-control:focus {
+      border-color: var(--primary);
+    }
+
+    .btn-submit {
+      width: 100%;
+      background: var(--primary-gradient);
+      color: #fff;
+      border: none;
+      padding: 16px;
+      border-radius: 16px;
+      font-weight: 900;
+      font-size: 13px;
+      text-transform: uppercase;
+      letter-spacing: 1.5px;
+      cursor: pointer;
+      box-shadow: 0 8px 20px rgba(14, 165, 233, 0.3);
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+
+    .btn-submit:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 25px rgba(14, 165, 233, 0.4);
+    }
+
+    /* TUTOR PROFILE CARD */
+    .tutor-item {
+      background: rgba(2, 6, 23, 0.5);
+      border: 1px solid var(--border-color);
+      border-radius: 20px;
+      padding: 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 14px;
+      transition: border-color 0.3s;
+    }
+
+    .tutor-item:hover {
+      border-color: rgba(14, 165, 233, 0.4);
+    }
+
+    .tutor-avatar {
+      width: 48px;
+      height: 48px;
+      background: linear-gradient(135deg, #0f766e, #115e59);
+      border-radius: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 20px;
+      font-weight: 900;
+    }
+
+    .tutor-info h4 {
+      font-size: 15px;
+      font-weight: 800;
+    }
+
+    .tutor-info p {
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    .btn-delete {
+      background: rgba(239, 68, 68, 0.15);
+      color: #f87171;
+      border: 1px solid rgba(239, 68, 68, 0.3);
+      padding: 8px 16px;
+      border-radius: 12px;
+      font-size: 11px;
+      font-weight: 800;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: background 0.3s;
+    }
+
+    .btn-delete:hover {
+      background: rgba(239, 68, 68, 0.3);
+    }
+
+    /* DIARY CARD STYLES WITH SUBJECT BANNERS */
+    .diary-card {
+      background: rgba(2, 6, 23, 0.8);
+      border-radius: 24px;
+      overflow: hidden;
+      border: 1px solid var(--border-color);
+      display: flex;
+      flex-col: column;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+    }
+
+    .subject-banner {
+      padding: 18px 22px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      color: #fff;
+    }
+
+    .subject-banner.math { background: linear-gradient(135deg, #1d4ed8, #1e40af); }
+    .subject-banner.urdu { background: linear-gradient(135deg, #c2410c, #9a3412); }
+    .subject-banner.physics { background: linear-gradient(135deg, #a16207, #854d0e); }
+    .subject-banner.english { background: linear-gradient(135deg, #047857, #065f46); }
+
+    .banner-title {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .banner-title h4 {
+      font-size: 17px;
+      font-weight: 900;
+    }
+
+    .banner-title span {
+      font-size: 22px;
+    }
+
+    .diary-body {
+      padding: 20px;
+    }
+
+    .diary-desc {
+      font-size: 13px;
+      font-weight: 700;
+      line-height: 1.6;
+      margin-bottom: 14px;
+    }
+
+    .teacher-note {
+      background: rgba(15, 23, 42, 0.9);
+      border: 1px solid var(--border-color);
+      padding: 12px 16px;
+      border-radius: 14px;
+      margin-bottom: 14px;
+    }
+
+    .teacher-note p {
+      font-size: 11px;
+      color: #7dd3fc;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      margin-bottom: 4px;
+    }
+
+    .teacher-note span {
+      font-size: 12px;
+      color: var(--text-muted);
+      font-style: italic;
+    }
+
+    .btn-done {
+      width: 100%;
+      background: rgba(15, 23, 42, 0.9);
+      color: var(--text-muted);
+      border: 1px solid var(--border-color);
+      padding: 12px;
+      border-radius: 14px;
+      font-size: 11px;
+      font-weight: 900;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      cursor: pointer;
+      transition: all 0.3s;
+    }
+
+    .btn-done.completed {
+      background: #059669;
+      color: #fff;
+      border-color: #10b981;
+    }
+
+    /* MARKSHEET CARD */
+    .marksheet-card {
+      background: rgba(2, 6, 23, 0.7);
+      border: 1px solid var(--border-color);
+      border-radius: 24px;
+      padding: 24px;
+    }
+
+    .marks-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-bottom: 16px;
+      margin-bottom: 16px;
+      border-bottom: 1px solid var(--border-color);
+    }
+
+    .marks-score {
+      font-size: 28px;
+      font-weight: 900;
+      color: var(--primary);
+    }
+
+    /* FOOTER */
+    .footer {
+      text-align: center;
+      margin-top: 40px;
+      padding-top: 20px;
+      border-top: 1px solid var(--border-color);
+      color: var(--text-muted);
+      font-size: 12px;
+      font-weight: 600;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- APP HEADER -->
+  <header class="app-header">
+    <div class="brand">
+      <div class="brand-icon">📚</div>
+      <div class="brand-text">
+        <h1>Online Diary System</h1>
+        <p>Pakistani School & Tuition Suite • UI Mockup</p>
+      </div>
+    </div>
+
+    <nav class="nav-tabs">
+      <button class="tab-btn active" onclick="switchTab('screen1')">
+        <span>👨‍👩‍👧</span> Parent: Home Tutor
+      </button>
+      <button class="tab-btn" onclick="switchTab('screen2')">
+        <span>📖</span> Tutor: Subject Diaries
+      </button>
+      <button class="tab-btn" onclick="switchTab('screen3')">
+        <span>📊</span> Tutor: Exam Results
+      </button>
+      <button class="tab-btn" onclick="switchTab('screen4')">
+        <span>⚠️</span> Academic Concerns
+      </button>
+    </nav>
+  </header>
+
+  <!-- CANVAS VISUALIZER -->
+  <section class="canvas-section">
+    <div class="canvas-title">
+      <h3>🎨 Interactive Canvas Screen Renderer & Feature Architecture</h3>
+      <span class="badge-pak">🇵🇰 Real-Time Pakistani Data Simulation</span>
+    </div>
+    <canvas id="mockupCanvas"></canvas>
+  </section>
+
+  <!-- ==================== SCREEN 1: PARENT PORTAL - HOME TUTOR MANAGEMENT ==================== -->
+  <div id="screen1" class="screen-wrapper active">
+    <div class="mockup-card">
+      <div class="card-header">
+        <div>
+          <h2>Home Tutor Management (Parent Portal)</h2>
+          <p>Register, assign, and manage private home tuition tutors for Pakistani students.</p>
+        </div>
+        <div class="badge-pak">Parent: Ahmad Ali (Father of Shehryar Ali)</div>
+      </div>
+
+      <div class="grid-2">
+        <!-- Add Tutor Form -->
+        <div style="background: rgba(2,6,23,0.6); padding: 24px; border-radius: 20px; border: 1px solid var(--border-color);">
+          <h3 style="font-size: 16px; font-weight: 900; margin-bottom: 16px; text-transform: uppercase; color: var(--primary);">
+            ➕ Add New Home Tutor
+          </h3>
+
+          <div class="form-group">
+            <label>Tutor Full Name</label>
+            <input type="text" class="form-control" value="Sir Hamza Tariq" readonly>
+          </div>
+
+          <div class="form-group">
+            <label>Email Address</label>
+            <input type="email" class="form-control" value="hamza.tutor@hometuition.pk" readonly>
+          </div>
+
+          <div class="form-group">
+            <label>Mobile / WhatsApp #</label>
+            <input type="text" class="form-control" value="+92-300-5551234" readonly>
+          </div>
+
+          <div class="form-group">
+            <label>Select Student</label>
+            <select class="form-control">
+              <option>Shehryar Ali (Grade 10-B)</option>
+              <option>Muhammad Ali (Grade 6-A)</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label>Tuition Subject Scope</label>
+            <select class="form-control">
+              <option>Mathematics (Subject Specific)</option>
+              <option>Physics (Subject Specific)</option>
+              <option>Urdu Literature (Subject Specific)</option>
+              <option>All Subjects (Full Home Tutor)</option>
+            </select>
+          </div>
+
+          <button class="btn-submit" onclick="alert('Demo: Pakistani Home Tutor added successfully!')">
+            ✅ Register & Assign Tutor to Database
+          </button>
+        </div>
+
+        <!-- Active Tutors List -->
+        <div>
+          <h3 style="font-size: 16px; font-weight: 900; margin-bottom: 16px; text-transform: uppercase; color: #34d399;">
+            📋 Active Assigned Home Tutors
+          </h3>
+
+          <div class="tutor-item">
+            <div style="display: flex; align-items: center; gap: 14px;">
+              <div class="tutor-avatar">👨‍🏫</div>
+              <div class="tutor-info">
+                <h4>Sir Hamza Tariq</h4>
+                <p>Subject: <span style="color: #60a5fa; font-weight: 700;">Mathematics</span> • Student: Shehryar Ali (Grade 10-B)</p>
+                <p style="font-size: 10px; color: #94a3b8;">Phone: +92-300-5551234 • Status: Active DB Record</p>
+              </div>
+            </div>
+            <button class="btn-delete" onclick="alert('Tutor removed from Database & Frontend!')">Delete</button>
+          </div>
+
+          <div class="tutor-item">
+            <div style="display: flex; align-items: center; gap: 14px;">
+              <div class="tutor-avatar" style="background: linear-gradient(135deg, #c2410c, #9a3412);">👩‍🏫</div>
+              <div class="tutor-info">
+                <h4>Ms. Sana Fatima</h4>
+                <p>Subject: <span style="color: #fdba74; font-weight: 700;">Urdu & Islamiyat</span> • Student: Muhammad Ali (Grade 6-A)</p>
+                <p style="font-size: 10px; color: #94a3b8;">Phone: +92-302-8889900 • Status: Active DB Record</p>
+              </div>
+            </div>
+            <button class="btn-delete" onclick="alert('Tutor removed from Database & Frontend!')">Delete</button>
+          </div>
+
+          <div class="tutor-item">
+            <div style="display: flex; align-items: center; gap: 14px;">
+              <div class="tutor-avatar" style="background: linear-gradient(135deg, #7e22ce, #6b21a8);">👨‍🏫</div>
+              <div class="tutor-info">
+                <h4>Sir Umer Farooq</h4>
+                <p>Subject: <span style="color: #d8b4fe; font-weight: 700;">Physics & Chemistry</span> • Student: Shehryar Ali (Grade 10-B)</p>
+                <p style="font-size: 10px; color: #94a3b8;">Phone: +92-333-7774411 • Status: Active DB Record</p>
+              </div>
+            </div>
+            <button class="btn-delete" onclick="alert('Tutor removed from Database & Frontend!')">Delete</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== SCREEN 2: TUTOR HUB - SUBJECT DIARIES ==================== -->
+  <div id="screen2" class="screen-wrapper">
+    <div class="mockup-card">
+      <div class="card-header">
+        <div>
+          <h2>Daily Homework & Class Diaries (Tutor Hub)</h2>
+          <p>Color-coded subject banners with clear Pakistani subject tags and daily homework instructions.</p>
+        </div>
+        <div class="badge-pak">Tutor: Sir Hamza Tariq (Assigned to Shehryar Ali)</div>
+      </div>
+
+      <div class="grid-3">
+        <!-- Mathematics Diary Card -->
+        <div class="diary-card">
+          <div class="subject-banner math">
+            <div class="banner-title">
+              <span>➕</span>
+              <div>
+                <p style="font-size: 9px; opacity: 0.8; font-weight: 900; letter-spacing: 2px;">SUBJECT NAME</p>
+                <h4>Mathematics</h4>
+              </div>
+            </div>
+            <span style="font-size: 11px; font-weight: 800;">Oct 24, 2026</span>
+          </div>
+          <div class="diary-body">
+            <span style="display: inline-block; background: rgba(59,130,246,0.2); color: #93c5fd; font-size: 10px; font-weight: 900; padding: 4px 10px; border-radius: 8px; margin-bottom: 12px; border: 1px solid rgba(59,130,246,0.3);">
+              SUBJECT: MATHEMATICS
+            </span>
+            <p class="diary-desc">Chapter 4 Quadratic Equations: Exercise #4.3 (Q1 to Q5). Complete written practice on register.</p>
+            <div class="teacher-note">
+              <p>📌 School Teacher Instructions</p>
+              <span>"Ms. Alisha: Shehryar Ali needs to review basic factorization formulas before tomorrow's quiz."</span>
+            </div>
+            <p style="font-size: 11px; color: var(--text-muted); margin-bottom: 12px;">School Teacher: <strong>Ms. Alisha</strong></p>
+            <button class="btn-done completed" onclick="this.classList.toggle('completed'); this.innerText = this.classList.contains('completed') ? '✓ Tuition Practice Done' : 'Mark Practice Completed';">
+              ✓ Tuition Practice Done
+            </button>
+          </div>
+        </div>
+
+        <!-- Urdu Diary Card -->
+        <div class="diary-card">
+          <div class="subject-banner urdu">
+            <div class="banner-title">
+              <span>🖊️</span>
+              <div>
+                <p style="font-size: 9px; opacity: 0.8; font-weight: 900; letter-spacing: 2px;">SUBJECT NAME</p>
+                <h4>Urdu Literature</h4>
+              </div>
+            </div>
+            <span style="font-size: 11px; font-weight: 800;">Oct 24, 2026</span>
+          </div>
+          <div class="diary-body">
+            <span style="display: inline-block; background: rgba(249,115,22,0.2); color: #fdba74; font-size: 10px; font-weight: 900; padding: 4px 10px; border-radius: 8px; margin-bottom: 12px; border: 1px solid rgba(249,115,22,0.3);">
+              SUBJECT: URDU LITERATURE
+            </span>
+            <p class="diary-desc">Sabaq 'Nishan-e-Haider': Alfaz Maani aur Khulasa learn and write in copy.</p>
+            <div class="teacher-note">
+              <p>📌 School Teacher Instructions</p>
+              <span>"Mr. Ali: Handwriting neatness requires focus in Urdu task."</span>
+            </div>
+            <p style="font-size: 11px; color: var(--text-muted); margin-bottom: 12px;">School Teacher: <strong>Mr. Ali</strong></p>
+            <button class="btn-done" onclick="this.classList.toggle('completed'); this.innerText = this.classList.contains('completed') ? '✓ Tuition Practice Done' : 'Mark Practice Completed';">
+              Mark Practice Completed
+            </button>
+          </div>
+        </div>
+
+        <!-- Physics Diary Card -->
+        <div class="diary-card">
+          <div class="subject-banner physics">
+            <div class="banner-title">
+              <span>⚡</span>
+              <div>
+                <p style="font-size: 9px; opacity: 0.8; font-weight: 900; letter-spacing: 2px;">SUBJECT NAME</p>
+                <h4>Physics</h4>
+              </div>
+            </div>
+            <span style="font-size: 11px; font-weight: 800;">Oct 23, 2026</span>
+          </div>
+          <div class="diary-body">
+            <span style="display: inline-block; background: rgba(234,179,8,0.2); color: #fde047; font-size: 10px; font-weight: 900; padding: 4px 10px; border-radius: 8px; margin-bottom: 12px; border: 1px solid rgba(234,179,8,0.3);">
+              SUBJECT: PHYSICS
+            </span>
+            <p class="diary-desc">Unit 3 Dynamics: Solve numerical problems 3.1 to 3.4 on rough sheet.</p>
+            <div class="teacher-note">
+              <p>📌 School Teacher Instructions</p>
+              <span>"Mr. Sadaf: Formula derivation for Newton's 2nd Law."</span>
+            </div>
+            <p style="font-size: 11px; color: var(--text-muted); margin-bottom: 12px;">School Teacher: <strong>Mr. Sadaf</strong></p>
+            <button class="btn-done completed" onclick="this.classList.toggle('completed'); this.innerText = this.classList.contains('completed') ? '✓ Tuition Practice Done' : 'Mark Practice Completed';">
+              ✓ Tuition Practice Done
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== SCREEN 3: TUTOR HUB - EXAM MARKSHEETS ==================== -->
+  <div id="screen3" class="screen-wrapper">
+    <div class="mockup-card">
+      <div class="card-header">
+        <div>
+          <h2>Quiz & Exam Marksheets (Tutor View)</h2>
+          <p>School teacher exam scores and detailed academic comments for assigned Pakistani student.</p>
+        </div>
+        <div class="badge-pak">Student: Shehryar Ali (Grade 10-B)</div>
+      </div>
+
+      <div class="grid-2">
+        <div class="marksheet-card">
+          <div class="marks-row">
+            <div>
+              <span style="background: rgba(14,165,233,0.15); color: #38bdf8; font-size: 10px; font-weight: 900; padding: 4px 10px; border-radius: 8px; text-transform: uppercase;">Mathematics</span>
+              <h3 style="font-size: 18px; font-weight: 900; margin-top: 8px;">Mid-Term Algebra Quiz</h3>
+            </div>
+            <div style="text-align: right;">
+              <div class="marks-score">48 / 50</div>
+              <p style="font-size: 11px; color: #34d399; font-weight: 800;">Grade: A+</p>
+            </div>
+          </div>
+          <div class="teacher-note">
+            <p>School Teacher Remarks</p>
+            <span>"Ms. Alisha: Outstanding performance! Showed deep conceptual understanding of algebra."</span>
+          </div>
+        </div>
+
+        <div class="marksheet-card">
+          <div class="marks-row">
+            <div>
+              <span style="background: rgba(234,179,8,0.15); color: #fde047; font-size: 10px; font-weight: 900; padding: 4px 10px; border-radius: 8px; text-transform: uppercase;">Physics</span>
+              <h3 style="font-size: 18px; font-weight: 900; margin-top: 8px;">First Term Physics Exam</h3>
+            </div>
+            <div style="text-align: right;">
+              <div class="marks-score" style="color: #fde047;">85 / 100</div>
+              <p style="font-size: 11px; color: #34d399; font-weight: 800;">Grade: A</p>
+            </div>
+          </div>
+          <div class="teacher-note">
+            <p>School Teacher Remarks</p>
+            <span>"Mr. Sadaf: Good work in theory; practice numerical problems more closely."</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== SCREEN 4: TUTOR HUB - ACADEMIC CONCERNS ==================== -->
+  <div id="screen4" class="screen-wrapper">
+    <div class="mockup-card">
+      <div class="card-header">
+        <div>
+          <h2>Academic Issues & Complaints (Strictly Academic Category)</h2>
+          <p>Filtered academic concerns related to student performance in Pakistani school.</p>
+        </div>
+        <div class="badge-pak">Filtered: Academic Category Only</div>
+      </div>
+
+      <div style="background: rgba(2,6,23,0.7); border: 1px solid rgba(245,158,11,0.3); border-radius: 20px; padding: 22px;">
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px;">
+          <div style="display: flex; align-items: center; gap: 10px;">
+            <span style="font-size: 20px;">⚠️</span>
+            <h4 style="font-size: 16px; font-weight: 900;">Inconsistent Grading in Mid-Term Quiz</h4>
+          </div>
+          <span style="background: rgba(245,158,11,0.2); color: #fbbf24; font-size: 10px; font-weight: 900; padding: 4px 12px; border-radius: 10px;">Pending</span>
+        </div>
+        <p style="font-size: 13px; color: #cbd5e1; font-weight: 600; line-height: 1.6; margin-bottom: 14px;">
+          "Parent reported that the criteria for geometry step marks was not fully clarified before submission."
+        </p>
+        <div style="display: flex; gap: 20px; font-size: 11px; font-weight: 800; color: #94a3b8; border-top: 1px solid var(--border-color); padding-top: 10px;">
+          <span>Subject: <strong style="color: #fff;">Mathematics</strong></span>
+          <span>Teacher: <strong style="color: #fff;">Ms. Alisha</strong></span>
+          <span>Filed: <strong style="color: #fff;">Oct 12, 2026</strong></span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <footer class="footer">
+    <p>Online Diary System • Visual Mockup Showcase • Built for Pakistani School & Home Tuition Management</p>
+  </footer>
+
+  <script>
+    // Tab Switching Function
+    function switchTab(screenId) {
+      document.querySelectorAll('.screen-wrapper').forEach(s => s.classList.remove('active'));
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+
+      document.getElementById(screenId).classList.add('active');
+      event.currentTarget.classList.add('active');
+
+      drawCanvas(screenId);
+    }
+
+    // HTML5 Canvas Feature Visualizer
+    const canvas = document.getElementById('mockupCanvas');
+    const ctx = canvas.getContext('2d');
+
+    function resizeCanvas() {
+      canvas.width = canvas.offsetWidth;
+      canvas.height = canvas.offsetHeight;
+    }
+    window.addEventListener('resize', resizeCanvas);
+    resizeCanvas();
+
+    function drawCanvas(activeScreen = 'screen1') {
+      const w = canvas.width;
+      const h = canvas.height;
+
+      ctx.clearRect(0, 0, w, h);
+
+      // Background grid line pattern
+      ctx.strokeStyle = 'rgba(255, 255, 255, 0.04)';
+      ctx.lineWidth = 1;
+      for(let x = 0; x < w; x += 30) {
+        ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, h); ctx.stroke();
+      }
+      for(let y = 0; y < h; y += 30) {
+        ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(w, y); ctx.stroke();
+      }
+
+      // Feature Architecture Nodes
+      const nodes = [
+        { id: 'screen1', title: '1. Parent: Add/Remove Tutor', x: w * 0.15, y: h * 0.5, color: '#0ea5e9' },
+        { id: 'screen2', title: '2. Tutor: Subject Diaries', x: w * 0.38, y: h * 0.5, color: '#10b981' },
+        { id: 'screen3', title: '3. Tutor: Marksheets', x: w * 0.62, y: h * 0.5, color: '#a855f7' },
+        { id: 'screen4', title: '4. Academic Concerns', x: w * 0.85, y: h * 0.5, color: '#f59e0b' }
+      ];
+
+      // Connecting lines
+      ctx.beginPath();
+      ctx.moveTo(nodes[0].x, nodes[0].y);
+      for(let i = 1; i < nodes.length; i++) {
+        ctx.lineTo(nodes[i].x, nodes[i].y);
+      }
+      ctx.strokeStyle = 'rgba(14, 165, 233, 0.3)';
+      ctx.lineWidth = 3;
+      ctx.stroke();
+
+      // Draw Nodes
+      nodes.forEach(node => {
+        const isActive = node.id === activeScreen;
+
+        // Glow effect for active
+        if (isActive) {
+          ctx.beginPath();
+          ctx.arc(node.x, node.y, 24, 0, Math.PI * 2);
+          ctx.fillStyle = node.color + '33';
+          ctx.fill();
+        }
+
+        ctx.beginPath();
+        ctx.arc(node.x, node.y, isActive ? 16 : 10, 0, Math.PI * 2);
+        ctx.fillStyle = node.color;
+        ctx.fill();
+
+        ctx.fillStyle = isActive ? '#ffffff' : '#94a3b8';
+        ctx.font = isActive ? 'bold 12px Outfit' : '500 11px Outfit';
+        ctx.textAlign = 'center';
+        ctx.fillText(node.title, node.x, node.y + 36);
+      });
+    }
+
+    // Initial render
+    drawCanvas('screen1');
+  </script>
+</body>
+</html>
